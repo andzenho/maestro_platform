@@ -1,0 +1,19 @@
+# CODEOWNERS - Defines code owners for automatic review requests
+# Format: <pattern> <owner1> <owner2> ...
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything
+* @andzenho
+
+# CI/CD and infrastructure
+/.github/ @andzenho
+/Dockerfile @andzenho
+/docker-compose*.yml @andzenho
+
+# Source code
+/src/ @andzenho
+
+# Configuration files
+/tsconfig*.json @andzenho
+/.eslintrc* @andzenho
+/.prettierrc* @andzenho
