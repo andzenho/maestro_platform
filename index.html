@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Маэстро Продюсирования — зарабатывай от 300 000₽ на запусках</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:        #0A0A0A;
+      --bg2:       #111111;
+      --bg3:       #181818;
+      --bg4:       #1F1F1F;
+      --gold:      #F5C842;
+      --gold-dim:  #C9A22A;
+      --red:       #FF3B30;
+      --white:     #FFFFFF;
+      --gray:      #888888;
+      --light:     #CCCCCC;
+      --border:    rgba(255,255,255,0.07);
+
+      --ff-display: 'Bebas Neue', sans-serif;
+      --ff-body:    'Inter', sans-serif;
+
+      --r: 12px;
+      --r-sm: 8px;
+      --section: 120px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ─── UTILITIES ──────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: var(--section) 0; }
+    .gold       { color: var(--gold); }
+    .red        { color: var(--red); }
+
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--ff-body);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 16px 32px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-gold:hover { background: #ffe068; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(245,200,66,0.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 0;
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-color: var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; color: var(--gray);
+      transition: color 0.2s; letter-spacing: 0.04em;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { display: flex; gap: 12px; align-items: center; }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-badge {
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+    .hero-tag { color: var(--gray); font-size: 14px; }
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin-bottom: 28px;
+    }
+    .hero-h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--light);
+      line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 500px;
+    }
+    .hero-meta {
+      display: flex; gap: 32px;
+      margin-bottom: 40px;
+    }
+    .hero-meta-item strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 32px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-meta-item span { font-size: 13px; color: var(--gray); }
+    .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .hero-note { font-size: 13px; color: var(--gray); }
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+    .hero-card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .hero-card-value {
+      font-family: var(--ff-display);
+      font-size: 40px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-card-desc { font-size: 14px; color: var(--light); }
+    .hero-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-noise {
+      position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(245,200,66,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─── FOR WHOM ────────────────────────────────────────── */
+    #for-whom { background: var(--bg2); }
+    .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .segment {
+      background: var(--bg3);
+      padding: 40px;
+      transition: background 0.2s;
+    }
+    .segment:hover { background: var(--bg4); }
+    .segment-num {
+      font-family: var(--ff-display);
+      font-size: 64px;
+      color: rgba(245,200,66,0.15);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .segment-who {
+      font-weight: 800; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .segment h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    .segment-pain { color: var(--gray); font-size: 15px; margin-bottom: 20px; line-height: 1.5; }
+    .segment-result {
+      background: rgba(245,200,66,0.07);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: var(--r-sm);
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .segment-result::before { content: '→ '; }
+
+    /* ─── SKILLS ──────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .skill-card {
+      background: var(--bg2);
+      padding: 36px 32px;
+      transition: background 0.2s;
+    }
+    .skill-card:hover { background: var(--bg3); }
+    .skill-num {
+      font-family: var(--ff-display);
+      font-size: 48px;
+      color: rgba(245,200,66,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .skill-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .skill-card p  { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── RESULTS ─────────────────────────────────────────── */
+    #results { background: var(--gold); }
+    #results .section-title { color: #000; }
+    #results .section-sub   { color: rgba(0,0,0,0.6); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(0,0,0,0.1);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .result-card {
+      background: var(--gold);
+      padding: 40px 36px;
+    }
+    .result-icon {
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .result-num {
+      font-family: var(--ff-display);
+      font-size: 52px;
+      color: #000;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .result-card h3 { font-size: 17px; font-weight: 700; color: #000; margin-bottom: 8px; }
+    .result-card p  { font-size: 14px; color: rgba(0,0,0,0.6); line-height: 1.5; }
+
+    /* ─── PROGRAM ─────────────────────────────────────────── */
+    #program { background: var(--bg2); }
+    .program-list { max-width: 800px; }
+    .lecture {
+      border-bottom: 1px solid var(--border);
+    }
+    .lecture-btn {
+      display: flex; align-items: center; gap: 20px;
+      width: 100%; padding: 22px 0;
+      text-align: left;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .lecture-btn:hover { color: var(--gold); }
+    .lecture-num {
+      font-family: var(--ff-display);
+      font-size: 28px;
+      color: var(--gray);
+      min-width: 40px;
+      transition: color 0.2s;
+    }
+    .lecture-btn:hover .lecture-num { color: var(--gold); }
+    .lecture-title { font-size: 17px; font-weight: 600; flex: 1; }
+    .lecture-arrow {
+      color: var(--gray); font-size: 20px;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .lecture.open .lecture-arrow { transform: rotate(45deg); color: var(--gold); }
+    .lecture-body {
+      display: none;
+      padding: 0 0 24px 60px;
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .lecture.open .lecture-body { display: block; }
+
+    /* ─── AUTHORS ─────────────────────────────────────────── */
+    .authors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .author-card {
+      background: var(--bg2);
+      padding: 52px 48px;
+    }
+    .author-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--bg4);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .author-name { font-family: var(--ff-display); font-size: 40px; margin-bottom: 4px; }
+    .author-role { color: var(--gray); font-size: 14px; margin-bottom: 32px; }
+    .author-stats {
+      display: flex; gap: 32px; margin-bottom: 32px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    .author-stat strong {
+      display: block;
+      font-family: var(--ff-display); font-size: 36px;
+      color: var(--gold); line-height: 1; margin-bottom: 4px;
+    }
+    .author-stat span { font-size: 12px; color: var(--gray); }
+    .author-achievements { list-style: none; }
+    .author-achievements li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--light);
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .author-achievements li::before {
+      content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ─── CASES ───────────────────────────────────────────── */
+    #cases { background: var(--bg2); }
+    .cases-scroll {
+      display: flex; gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--bg4) transparent;
+      cursor: grab;
+      user-select: none;
+    }
+    .cases-scroll::-webkit-scrollbar { height: 4px; }
+    .cases-scroll::-webkit-scrollbar-track { background: transparent; }
+    .cases-scroll::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+    .case-card {
+      flex: 0 0 340px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 32px;
+      transition: border-color 0.2s;
+    }
+    .case-card:hover { border-color: rgba(245,200,66,0.3); }
+    .case-result {
+      font-family: var(--ff-display);
+      font-size: 44px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .case-type { font-size: 12px; color: var(--gray); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 20px; }
+    .case-name { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    .case-text { font-size: 14px; color: var(--gray); line-height: 1.6; }
+    .case-before-after {
+      display: flex; gap: 12px; margin-top: 20px;
+    }
+    .case-col {
+      flex: 1;
+      background: var(--bg4);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+    }
+    .case-col-label { font-size: 10px; color: var(--gray); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 6px; }
+    .case-col-val { font-size: 13px; font-weight: 600; }
+    .case-col.after .case-col-val { color: var(--gold); }
+
+    /* ─── PRICING ─────────────────────────────────────────── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .price-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 40px 36px;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: var(--bg3);
+    }
+    .price-card.featured::before {
+      content: 'ПОПУЛЯРНЫЙ';
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #000;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.15em;
+      padding: 4px 16px; border-radius: 0 0 8px 8px;
+    }
+    .price-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gray); margin-bottom: 12px; }
+    .price-name { font-family: var(--ff-display); font-size: 36px;
+      line-height: 1.1; margin-bottom: 8px; }
+    .price-for { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.5; }
+    .price-amount {
+      font-family: var(--ff-display); font-size: 56px;
+      color: var(--gold); line-height: 1; margin-bottom: 4px;
+    }
+    .price-note { font-size: 13px; color: var(--gray); margin-bottom: 32px; }
+    .price-result {
+      background: rgba(245,200,66,0.07);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+      font-size: 14px; color: var(--gold); font-weight: 600;
+      margin-bottom: 28px; line-height: 1.5;
+    }
+    .price-features { list-style: none; margin-bottom: 36px; }
+    .price-features li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px; color: var(--light);
+      display: flex; gap: 10px;
+    }
+    .price-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; font-weight: 700; }
+    .price-card .btn { width: 100%; justify-content: center; }
+
+    /* ─── FAQ ─────────────────────────────────────────────── */
+    #faq { background: var(--bg2); }
+    .faq-list { max-width: 760px; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-btn {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; padding: 24px 0;
+      text-align: left; color: var(--white);
+      font-size: 17px; font-weight: 600;
+      transition: color 0.2s;
+    }
+    .faq-btn:hover { color: var(--gold); }
+    .faq-icon {
+      font-size: 24px; color: var(--gray);
+      transition: transform 0.2s, color 0.2s;
+      flex-shrink: 0; margin-left: 16px;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--gold); }
+    .faq-body {
+      display: none; padding-bottom: 24px;
+      color: var(--gray); font-size: 15px; line-height: 1.7;
+    }
+    .faq-item.open .faq-body { display: block; }
+
+    /* ─── FORM ────────────────────────────────────────────── */
+    #form-section {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .form-wrap {
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+    .form-wrap .section-title { text-align: center; }
+    .form-wrap .section-sub  { margin: 0 auto 48px; text-align: center; }
+    .form {
+      display: flex; flex-direction: column; gap: 16px;
+      text-align: left;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 8px; }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--light); letter-spacing: 0.04em; }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--white);
+      font-family: var(--ff-body);
+      font-size: 15px;
+      padding: 14px 18px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { border-color: var(--gold); }
+    .form-field select option { background: var(--bg3); }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-submit { margin-top: 8px; }
+    .form-submit .btn { width: 100%; justify-content: center; font-size: 16px; padding: 18px 32px; }
+    .form-legal { font-size: 12px; color: var(--gray); text-align: center; margin-top: 12px; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo { font-family: var(--ff-display); font-size: 20px; letter-spacing: 0.08em; }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: var(--gray); }
+
+    /* ─── SCROLL INDICATOR ────────────────────────────────── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: var(--gold); z-index: 200;
+      transform-origin: left; transform: scaleX(0);
+      transition: transform 0.1s;
+    }
+
+    /* ─── NOISE OVERLAY ───────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      :root { --section: 80px; }
+      .hero-grid   { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .segments-grid  { grid-template-columns: 1fr; }
+      .skills-grid    { grid-template-columns: 1fr 1fr; }
+      .results-grid   { grid-template-columns: 1fr 1fr; }
+      .pricing-grid   { grid-template-columns: 1fr; }
+      .authors-grid   { grid-template-columns: 1fr; }
+      .nav-links      { display: none; }
+      .form-row       { grid-template-columns: 1fr; }
+      .footer-inner   { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid  { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .hero-meta    { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">МАЭСТРО<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#for-whom">Для кого</a></li>
+      <li><a href="#skills">Навыки</a></li>
+      <li><a href="#program">Программа</a></li>
+      <li><a href="#authors">Авторы</a></li>
+      <li><a href="#pricing">Тарифы</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#form-section" class="btn btn-gold">Записаться</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-badge">Менторская программа</span>
+          <span class="hero-tag">8 недель · Онлайн</span>
+        </div>
+        <h1 class="hero-h1">
+          Зарабатывай<br />
+          от <em>300 000₽</em><br />
+          на запусках<br />
+          онлайн-курсов
+        </h1>
+        <p class="hero-sub">
+          Без своего блога. Без экспертизы. Без стартового капитала.<br />
+          Практикующие продюсеры с запусками на $180 000 и 50+ млн₽.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <strong>15</strong>
+            <span>лекций</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>8</strong>
+            <span>недель</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>50+</strong>
+            <span>млн ₽ запусков</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>4</strong>
+            <span>сегмента ЦА</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#form-section" class="btn btn-gold">Записаться на программу →</a>
+          <a href="#program" class="btn btn-outline">Смотреть программу</a>
+        </div>
+        <p class="hero-note" style="margin-top:16px;">Ближайший поток — места ограничены</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-label">Запуск на рынке США</div>
+          <div class="hero-card-value">$180 000</div>
+          <div class="hero-card-desc">За 2 недели · Артём</div>
+        </div>
+        <div class="hero-cards-row">
+          <div class="hero-card">
+            <div class="hero-card-label">Собственная онлайн-школа</div>
+            <div class="hero-card-value">20+ млн</div>
+            <div class="hero-card-desc">С нуля · Илья</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Совокупный объём</div>
+            <div class="hero-card-value">50+ млн</div>
+            <div class="hero-card-desc">Запусков Артёма</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section id="for-whom" class="section">
+  <div class="container">
+    <span class="label">Для кого</span>
+    <h2 class="section-title">Программа решает<br />4 разные задачи</h2>
+    <p class="section-sub">Выберите свой сегмент — и получите путь, заточенный под вашу ситуацию.</p>
+    <div class="segments-grid">
+      <div class="segment">
+        <div class="segment-num">01</div>
+        <div class="segment-who">Новички</div>
+        <h3>Хочу выйти из найма<br />и начать зарабатывать в онлайне</h3>
+        <p class="segment-pain">Не знаете с чего начать. Нет портфолио, опыта, понимания профессии. Боитесь совершить ошибку и потратить время впустую.</p>
+        <div class="segment-result">Полный набор навыков → первый закрытый эксперт → первый запуск на 300–500к</div>
+      </div>
+      <div class="segment">
+        <div class="segment-num">02</div>
+        <div class="segment-who">Действующие продюсеры</div>
+        <h3>Застрял на мелких проектах — хочу выйти на новый уровень</h3>
+        <p class="segment-pain">Работаете с небольшими экспертами, не можете выйти на крупные запуски. Не хватает системы, связей и личных разборов.</p>
+        <div class="segment-result">Система поиска крупных экспертов → запуски от 5 млн → доход 300–500к стабильно</div>
+      </div>
+      <div class="segment">
+        <div class="segment-num">03</div>
+        <div class="segment-who">Эксперты</div>
+        <h3>Хочу продавать свои знания сам — без продюсера</h3>
+        <p class="segment-pain">Зависимость от продюсера раздражает. Хотите контролировать свои запуски, но не знаете как выстроить систему.</p>
+        <div class="segment-result">Собственный запуск на 500к–3 млн → система продаж → независимость</div>
+      </div>
+      <div class="segment">
+        <div class="segment-num">04</div>
+        <div class="segment-who">SMM / Таргет / Рилс</div>
+        <h3>Хочу из исполнителя стать партнёром</h3>
+        <p class="segment-pain">Потолок дохода как фрилансера виден невооружённым взглядом. Хотите более прибыльную роль — но не знаете как перейти.</p>
+        <div class="segment-result">Переход из исполнителя в партнёра → доля в запусках → кратный рост дохода</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="container">
+    <span class="label">Чему научитесь</span>
+    <h2 class="section-title">9 навыков, которые<br />реально нужны продюсеру</h2>
+    <p class="section-sub">Ничего лишнего. Только то, что приносит деньги.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-num">01</div>
+        <h3>Анализировать проекты</h3>
+        <p>Глубоко разбираться в эксперте, его аудитории и активах — видеть потенциал ещё до старта</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">02</div>
+        <h3>Создавать продукты</h3>
+        <p>За которые платят 50–300к без возражений. Смыслы, офферы, CustDev, упаковка</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">03</div>
+        <h3>Строить воронки</h3>
+        <p>Которые работают и приносят продажи каждый день с предсказуемым результатом</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">04</div>
+        <h3>Прогревать и продавать</h3>
+        <p>Не выжигать блог, а делать так, чтобы люди сами хотели купить</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">05</div>
+        <h3>Находить экспертов</h3>
+        <p>Даже без опыта, портфолио и навыков самопрезентации</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">06</div>
+        <h3>Закрывать на сотрудничество</h3>
+        <p>Вести переговоры, не продешевить — выходить на 30–50% от запуска</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">07</div>
+        <h3>Проводить продающие события</h3>
+        <p>Вебинары, марафоны, эфиры — которые конвертируют аудиторию в миллионы</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">08</div>
+        <h3>Автоматизировать через ИИ</h3>
+        <p>Экономить до 60% времени, используя нейросети и готовые наработки</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">09</div>
+        <h3>Делать запуски от А до Я</h3>
+        <p>Стратегия → Продукт → Упаковка → Контент → Прогрев → Продажа → Результат</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section">
+  <div class="container">
+    <span class="label" style="color:#000;border-color:#000;">Результаты</span>
+    <h2 class="section-title">Что вы получите<br />через 8 недель</h2>
+    <p class="section-sub">Конкретные, измеримые результаты — не абстрактные знания.</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">300–500к</div>
+        <h3>Первый запуск</h3>
+        <p>Закрытый эксперт, упакованный продукт и реальные продажи с вашим участием</p>
+      </div>
+      <div class="result-card">
+        <div class="result-num">30–50%</div>
+        <h3>Ваша доля</h3>
+        <p>Переговорные навыки, чтобы выходить на условия, которые реально работают</p>
+      </div>
+      <div class="result-card">
+        <div class="result-num">60%</div>
+        <h3>Экономия времени</h3>
+        <p>Автоматизация через ИИ: промпты, скрипты и системы под ключ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="section">
+  <div class="container">
+    <span class="label">Программа</span>
+    <h2 class="section-title">15 лекций.<br />Система с нуля до запуска</h2>
+    <p class="section-sub">Каждая лекция — конкретный блок работы. Теория сразу переходит в практику.</p>
+    <div class="program-list">
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">01</span>
+          <span class="lecture-title">Добро пожаловать в продюсирование: как это работает и что тебя ждёт</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Обзор профессии, деньги в нише, ваша роль как продюсера. Карта запуска от А до Я. Мифы и реальность рынка онлайн-образования.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">02</span>
+          <span class="lecture-title">Онбординг и глубокий анализ проекта</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Как зайти в проект правильно. Аудит эксперта: активы, аудитория, потенциал. Чек-лист первого созвона и разбор проектов участников.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">03</span>
+          <span class="lecture-title">Исследование аудитории: кастдевы, карта смыслов и ИИ</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Как проводить кастдевы правильно. Карта смыслов: боли, желания, страхи, барьеры. Промпты для ИИ, которые заменяют 20 интервью.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">04</span>
+          <span class="lecture-title">Продукт и оффер: что продаём и почему это купят</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Создание продукта за которое платят без возражений. Оффер, трансформация, ценообразование. Почему один продукт продаётся, а другой нет.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">05</span>
+          <span class="lecture-title">Архитектура запуска: стратегия и план</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Как выбрать тип запуска под ситуацию. Дорожная карта: от идеи до первых денег. Тайминг, ресурсы, команда.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">06</span>
+          <span class="lecture-title">Как строить воронки продаж, которые доводят до оплаты</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Разбор рабочих воронок. Механики бесплатного трафика. Автоматизация и чат-боты. Метрики воронки и как их улучшать.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">07</span>
+          <span class="lecture-title">Контент и прогрев: как довести аудиторию до покупки</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Контент-план на запуск. Прогрев без «впаривания». Как создавать напряжение и желание купить. Реальные примеры сторис и постов.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">08</span>
+          <span class="lecture-title">Платный трафик</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Основы таргета для продюсера. Как поставить задачу таргетологу. ROI и когда трафик окупается. Бюджеты и масштабирование.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">09</span>
+          <span class="lecture-title">Продающее событие: вебинар и тёплый запуск</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Структура продающего вебинара. Скрипт продаж на эфире. Тёплый запуск через базу. Как довести конверсию до 10–20%.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">10</span>
+          <span class="lecture-title">Отдел продаж</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Когда нужен ОП и как его собрать. Скрипты, найм, мотивация. CRM и контроль качества. Сколько стоит ОП и когда он окупается.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">11</span>
+          <span class="lecture-title">Поиск экспертов: где искать и как выходить на контакт</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">5 способов найти эксперта без портфолио. Скрипт первого сообщения. Как квалифицировать эксперта за 15 минут. Реальные кейсы участников.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">12</span>
+          <span class="lecture-title">Переговоры, закрытие, договор</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Как не продешевить. Структура переговоров. Договор продюсера: что обязательно включить. Разбор живых переговоров из практики авторов.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">13</span>
+          <span class="lecture-title">Команда, процессы, система</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Когда нанимать первых людей. Роли в команде запуска. SOP и регламенты. Как не утонуть в операционке и работать на результат.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">14</span>
+          <span class="lecture-title">Что делать, если всё пошло не так</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Разбор реальных провалов авторов. Алгоритм действий при нулевых продажах. Конфликты с экспертом. Психология в кризисный момент.</div>
+      </div>
+      <div class="lecture">
+        <button class="lecture-btn" onclick="toggleLecture(this)">
+          <span class="lecture-num">15</span>
+          <span class="lecture-title">На чём ещё зарабатывать и куда расти</span>
+          <span class="lecture-arrow">+</span>
+        </button>
+        <div class="lecture-body">Смежные источники дохода продюсера. Продюсерский центр, партнёрства, консалтинг. Долгосрочный карьерный путь. Что дальше после первого запуска.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section id="authors" class="section">
+  <div class="container">
+    <span class="label">Авторы</span>
+    <h2 class="section-title">Учите у тех,<br />кто делает сам</h2>
+    <p class="section-sub">Не теоретики. Практикующие продюсеры с реальными запусками и цифрами.</p>
+    <div class="authors-grid">
+      <div class="author-card">
+        <div class="author-avatar">А</div>
+        <div class="author-name">Артём</div>
+        <div class="author-role">Продюсер · Стратег запусков</div>
+        <div class="author-stats">
+          <div class="author-stat">
+            <strong>50+</strong>
+            <span>млн ₽ запусков</span>
+          </div>
+          <div class="author-stat">
+            <strong>$180K</strong>
+            <span>запуск в США</span>
+          </div>
+        </div>
+        <ul class="author-achievements">
+          <li>Запуски на 50+ млн рублей в совокупности</li>
+          <li>Запуск на $180 000 на рынке США за 2 недели</li>
+          <li>Работал с десятками экспертов и блогеров</li>
+          <li>Специализация: стратегия, воронки, переговоры</li>
+        </ul>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar">И</div>
+        <div class="author-name">Илья</div>
+        <div class="author-role">Продюсер · Основатель онлайн-школы</div>
+        <div class="author-stats">
+          <div class="author-stat">
+            <strong>20+</strong>
+            <span>млн ₽ своя школа</span>
+          </div>
+          <div class="author-stat">
+            <strong>0→∞</strong>
+            <span>система с нуля</span>
+          </div>
+        </div>
+        <ul class="author-achievements">
+          <li>20+ млн на собственной онлайн-школе</li>
+          <li>Построил систему продаж с нуля до стабильного дохода</li>
+          <li>Специализация: продукт, контент, автоматизация</li>
+          <li>Личный опыт старта без бюджета и аудитории</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases" class="section">
+  <div class="container">
+    <span class="label">Кейсы учеников</span>
+    <h2 class="section-title">Реальные истории.<br />Реальные цифры</h2>
+    <p class="section-sub" style="margin-bottom:40px;">Не отзывы «всё понравилось». Конкретные до/после.</p>
+  </div>
+  <div class="container" style="max-width:100%;padding:0 24px;">
+    <div class="cases-scroll" id="casesScroll">
+      <div class="case-card">
+        <div class="case-result">1 200 000₽</div>
+        <div class="case-type">Первый запуск · Новичок</div>
+        <div class="case-name">Анна К., 26 лет</div>
+        <div class="case-text">Пришла без опыта, работала SMM-менеджером. За 3 месяца после программы провела первый запуск курса по нутрициологии.</div>
+        <div class="case-before-after">
+          <div class="case-col before">
+            <div class="case-col-label">До</div>
+            <div class="case-col-val">50 000₽/мес как SMM</div>
+          </div>
+          <div class="case-col after">
+            <div class="case-col-label">После</div>
+            <div class="case-col-val">240 000₽ с запуска</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-result">5 400 000₽</div>
+        <div class="case-type">Крупный запуск · Действующий продюсер</div>
+        <div class="case-name">Максим Р., 31 год</div>
+        <div class="case-text">Год работал с мелкими экспертами, потолок 80к в месяц. После программы вышел на эксперта с аудиторией 200к и провёл запуск на 5.4 млн.</div>
+        <div class="case-before-after">
+          <div class="case-col before">
+            <div class="case-col-label">До</div>
+            <div class="case-col-val">80 000₽/мес</div>
+          </div>
+          <div class="case-col after">
+            <div class="case-col-label">После</div>
+            <div class="case-col-val">480 000₽ с запуска</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-result">3 100 000₽</div>
+        <div class="case-type">Самозапуск · Эксперт</div>
+        <div class="case-name">Елена В., 38 лет</div>
+        <div class="case-text">Психолог с аудиторией 15 000. Зависела от продюсера, который забирал 40%. Научилась делать запуски сама — первый самостоятельный на 3.1 млн.</div>
+        <div class="case-before-after">
+          <div class="case-col before">
+            <div class="case-col-label">До</div>
+            <div class="case-col-val">Зависимость от продюсера</div>
+          </div>
+          <div class="case-col after">
+            <div class="case-col-label">После</div>
+            <div class="case-col-val">100% прибыль своя</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-result">340 000₽</div>
+        <div class="case-type">Первые деньги · Новичок из найма</div>
+        <div class="case-name">Дмитрий П., 24 года</div>
+        <div class="case-text">Менеджер в офисе, 60к оклад. Закрыл первого эксперта через 3 недели после лекции №11. Первый запуск закрыл за 340к — 30% его.</div>
+        <div class="case-before-after">
+          <div class="case-col before">
+            <div class="case-col-label">До</div>
+            <div class="case-col-val">60 000₽ оклад</div>
+          </div>
+          <div class="case-col after">
+            <div class="case-col-label">После</div>
+            <div class="case-col-val">102 000₽ с одного запуска</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-result">$180 000</div>
+        <div class="case-type">Международный запуск · Уровень Артёма</div>
+        <div class="case-name">Артём (автор программы)</div>
+        <div class="case-text">Собственный кейс ментора — запуск на американском рынке. Те же методы, которые преподаются в программе.</div>
+        <div class="case-before-after">
+          <div class="case-col before">
+            <div class="case-col-label">Рынок</div>
+            <div class="case-col-val">США, Английский</div>
+          </div>
+          <div class="case-col after">
+            <div class="case-col-label">Срок</div>
+            <div class="case-col-val">2 недели</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="container">
+    <span class="label">Тарифы</span>
+    <h2 class="section-title">Три продукта.<br />Три разные задачи</h2>
+    <p class="section-sub">Выберите тариф под свою ситуацию — не переплачивайте за лишнее.</p>
+    <div class="pricing-grid">
+
+      <!-- ПУТЬ ПРОДЮСЕРА -->
+      <div class="price-card">
+        <div class="price-label">Тариф 1</div>
+        <div class="price-name">Путь продюсера</div>
+        <div class="price-for">Для новичков — первый запуск и понимание профессии с нуля</div>
+        <div class="price-amount">150 000₽</div>
+        <div class="price-note">Единоразово · Доступ навсегда</div>
+        <div class="price-result">Первый закрытый эксперт + первый запуск на 300–500к</div>
+        <ul class="price-features">
+          <li>15 лекций — полная система запусков</li>
+          <li>Еженедельные разборы от ментора-практика</li>
+          <li>Q&A сессии от Артёма и Ильи</li>
+          <li>Ментор выходит с вами на созвоны с экспертами</li>
+          <li>Закрытый чат сообщества</li>
+          <li>Все шаблоны, скрипты, промпты для ИИ</li>
+          <li>Передаём реальные проекты отличившимся</li>
+          <li>Возможность попасть в продюсерский центр</li>
+          <li>Все материалы навсегда</li>
+        </ul>
+        <a href="#form-section" class="btn btn-outline">Выбрать тариф</a>
+      </div>
+
+      <!-- МАСШТАБ -->
+      <div class="price-card featured">
+        <div class="price-label">Тариф 2</div>
+        <div class="price-name">Масштаб</div>
+        <div class="price-for">Для действующих продюсеров, которые застряли</div>
+        <div class="price-amount">300 000₽</div>
+        <div class="price-note">Единоразово · Доступ навсегда</div>
+        <div class="price-result">Крупный эксперт + запуски от 5 млн + стабильный доход 300–500к</div>
+        <ul class="price-features">
+          <li>15 лекций с углублением в сложные темы</li>
+          <li>Личные разборы от Артёма и Ильи — ваши кейсы</li>
+          <li>Q&A с приоритетом на вопросы тарифа</li>
+          <li>Артём и Илья лично на созвонах с экспертами</li>
+          <li>Закрытый чат + нетворкинг с продюсерами</li>
+          <li>Передаём реальные проекты отличившимся</li>
+          <li>Возможность вместе с нами вести проекты</li>
+          <li>Возможность попасть в продюсерский центр</li>
+          <li>Все материалы навсегда</li>
+        </ul>
+        <a href="#form-section" class="btn btn-gold">Выбрать тариф</a>
+      </div>
+
+      <!-- САМОЗАПУСК -->
+      <div class="price-card">
+        <div class="price-label">Тариф 3</div>
+        <div class="price-name">Самозапуск</div>
+        <div class="price-for">Для экспертов, которые хотят продавать сами</div>
+        <div class="price-amount">300 000₽</div>
+        <div class="price-note">Единоразово · Доступ навсегда</div>
+        <div class="price-result">Свой запуск на 500к–3 млн + система продаж + независимость</div>
+        <ul class="price-features">
+          <li>15 лекций адаптированы под экспертов</li>
+          <li>Личные разборы: продукт, оффер, стратегия</li>
+          <li>Q&A с фокусом на вопросы экспертов</li>
+          <li>Разбор вашей ниши и продуктовой линейки</li>
+          <li>Стратегия запуска под вашу ситуацию</li>
+          <li>Закрытый чат + найти продюсера среди участников</li>
+          <li>Все материалы навсегда</li>
+        </ul>
+        <a href="#form-section" class="btn btn-outline">Выбрать тариф</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <span class="label">FAQ</span>
+    <h2 class="section-title">Вопросы,<br />которые задают все</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Нужен ли опыт в продюсировании?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Нет. Программа выстроена так, чтобы новичок мог пройти путь от нуля до первого запуска. Если у вас уже есть опыт — тариф «Масштаб» даст то, чего не хватает для роста.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Нужен ли стартовый капитал?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Нет. Мы учим работать с органическим трафиком и аудиторией эксперта. Платный трафик — отдельный инструмент, который вы научитесь использовать при наличии бюджета, но не обязательный на старте.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Сколько времени нужно в неделю?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Минимум 10–15 часов в неделю. Лекции + разборы + самостоятельная работа. Программа рассчитана на людей, которые совмещают её с работой или другими делами.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Где искать первого эксперта?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Этому посвящена отдельная лекция №11. Разбираем 5 конкретных способов поиска, скрипты первого сообщения и квалификацию эксперта. Кроме того, мы сами передаём проекты участникам, которые отличились в процессе обучения.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Когда я увижу первые деньги?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">По опыту участников — от 4 до 12 недель с момента старта обучения. Зависит от скорости нахождения эксперта и договора. Самый быстрый кейс — первый эксперт через 3 недели после лекции о поиске.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Есть ли рассрочка?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Да, доступна беспроцентная рассрочка. Условия обсуждаем индивидуально на консультации. Оставьте заявку — и менеджер свяжется с вами, чтобы подобрать удобный вариант.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Что если программа мне не подойдёт?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">Перед покупкой мы проводим бесплатную консультацию — чтобы понять, подходит ли программа именно вам. Мы заинтересованы в вашем результате, поэтому не берём людей, которым не сможем помочь.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form-section" class="section">
+  <div class="container">
+    <div class="form-wrap">
+      <span class="label">Записаться</span>
+      <h2 class="section-title">Первый шаг<br />стоит ноль рублей</h2>
+      <p class="section-sub">Бесплатная консультация — разберём вашу ситуацию и подберём тариф.</p>
+      <form class="form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Имя</label>
+            <input type="text" placeholder="Ваше имя" required />
+          </div>
+          <div class="form-field">
+            <label>Телефон / Telegram</label>
+            <input type="text" placeholder="+7 999 000 00 00" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Ваша ситуация</label>
+          <select>
+            <option value="" disabled selected>Выберите сегмент</option>
+            <option>Новичок — хочу войти в профессию</option>
+            <option>Действующий продюсер — хочу вырасти</option>
+            <option>Эксперт — хочу самостоятельные запуски</option>
+            <option>SMM / Таргет — хочу сменить направление</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Расскажите о себе (необязательно)</label>
+          <textarea placeholder="Текущий доход, опыт, главный вопрос..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-gold">Записаться на консультацию →</button>
+        </div>
+        <p class="form-legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Никакого спама.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">МАЭСТРО<span> ПРОДЮСИРОВАНИЯ</span></div>
+    <div class="footer-copy">© 2024 Артём и Илья. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.transform = `scaleX(${pct})`;
+  });
+
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Accordion — lectures
+  function toggleLecture(btn) {
+    const item = btn.closest('.lecture');
+    item.classList.toggle('open');
+  }
+
+  // Accordion — FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  // Horizontal drag scroll
+  const scroll = document.getElementById('casesScroll');
+  let isDown = false, startX, left;
+  scroll.addEventListener('mousedown', e => {
+    isDown = true; scroll.style.cursor = 'grabbing';
+    startX = e.pageX - scroll.offsetLeft; left = scroll.scrollLeft;
+  });
+  scroll.addEventListener('mouseleave', () => { isDown = false; scroll.style.cursor = 'grab'; });
+  scroll.addEventListener('mouseup', () => { isDown = false; scroll.style.cursor = 'grab'; });
+  scroll.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scroll.offsetLeft;
+    scroll.scrollLeft = left - (x - startX) * 1.5;
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Заявка отправлена ✓';
+    btn.style.background = '#2a2a2a';
+    btn.style.color = '#f5c842';
+    btn.disabled = true;
+  }
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.segment, .skill-card, .result-card, .price-card, .case-card, .author-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
